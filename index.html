@@ -94,6 +94,12 @@
             transition: opacity 0.3s ease;
         }
 
+        .loader {
+            position: absolute;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+        }
+
         .word-info {
             width: 100%;
             text-align: center;
@@ -207,13 +213,14 @@
 <body>
 
     <div class="header">
-        <h1>Invăță Română</h1>
+        <h1>Învață Română</h1>
         <div class="stats-bar">Cuvântul <span id="current-rank">1</span> din 500</div>
     </div>
 
     <div class="card-container">
         <div class="image-wrapper" id="img-holder">
-            <img id="card-img" src="" alt="Word representation" onerror="handleImageError()">
+            <span class="loader" id="img-loader">Se încarcă imaginea...</span>
+            <img id="card-img" src="" alt="Word representation" style="opacity: 0;">
         </div>
 
         <div class="word-info">
@@ -227,7 +234,7 @@
         <div class="controls">
             <button class="btn btn-secondary" onclick="prevWord()">← Înapoi</button>
             <button class="btn btn-primary" onclick="randomWord()">🔀 Random</button>
-            <button class="btn btn-secondary" onclick="nextWord()">Inainte →</button>
+            <button class="btn btn-secondary" onclick="nextWord()">Înainte →</button>
         </div>
     </div>
 
@@ -273,30 +280,23 @@
             [331,"lângă","near"],[332,"a desena","to draw"],[333,"umăr","shoulder"],[334,"săptămână","week"],[335,"trecut","past"],[336,"mort","dead"],[337,"din timp","early"],[338,"să se holbeze","to stare"],[339,"singur","alone"],[340,"sens","sense"],
             [341,"gură","mouth"],[342,"mai degrabă","rather"],[343,"a suporta","to bear"],[344,"patru","four"],[345,"a continua","to continue"],[346,"copac","tree"],[347,"frate","brother"],[348,"motiv","reason"],[349,"cal","horse"],[350,"alții","others"],
             [351,"Ordin","order"],[352,"mult","lot"],[353,"cinci","five"],[354,"a atinge","to touch"],[355,"rundă","round"],[356,"adâncime","deep"],[357,"scrisoare","letter"],[358,"domnișoară","Miss"],[359,"a presupune","to suppose"],[360,"forta","force"],
-            [361,"oraș","town"],[362,"a mânca","to eat"],[363,"clar","clear"],[364,"a se căsători","wedding house"],[365,"a arunca","to throw"],[366,"țară","countryside"],[367,"prezent","gift present"],[368,"interior","inside interior"],[369,"podea","floor wood"],[370,"a plăti","to pay money"],
-            [371,"a da din cap","nodding head"],[372,"deget","finger hand"],[373,"a rămâne","stay remain"],[374,"rupere","tear crying"],[375,"stradă","street city"],[376,"doamnă","lady woman"],[377,"Mai puțin","less math"],[378,"frică","fear scared"],[379,"cineva","person shadow"],[380,"Afaceri","business office"],
-            [381,"in stare","ability active"],[382,"scaun","chair seat"],[383,"a uita","forgotten memory"],[384,"a ridica","picking up object"],[385,"a se astepta","waiting expectantly"],[386,"roșu","red color"],[387,"putere","power strength"],[388,"pentru a vedea","looking glance"],[389,"poate","thinking question"],[390,"mic de statură","short object"],
-            [391,"sol","ground soil"],[392,"adevărat","true checkmark"],[393,"buze","lips mouth"],[394,"a se imbraca","wearing clothes"],[395,"lună","month calendar"],[396,"a asculta","listening audio"],[397,"târziu","late clock"],[398,"şcoală","school building"],[399,"fie","choice direction"],[400,"pe cine","person outline"],
-            [401,"scăzut","low level"],[402,"printre","among crowd"],[403,"soț","husband man"],[404,"a adauga","plus add"],[405,"diferit","different compare"],[406,"a scapa","dropping object"],[407,"a bea","drinking glass"],[408,"a invata","learning study"],[409,"brusc","surprise sudden"],[410,"hârtie","paper document"],
-            [411,"teren","land nature"],[412,"fel","category type"],[413,"de multe ori","repeat frequency"],[414,"seară","sunset evening"],[415,"de mai sus","above arrow"],[416,"sută","hundred number"],[417,"a decide","decision crossroad"],[418,"a observa","observing eye"],[419,"fiică","daughter child"],[420,"birou","office desk"],
-            [421,"rece","cold ice"],[422,"figura","figure person"],[423,"drum","road highway"],[424,"sentiment","feeling emotion"],[425,"a agata","hanging object"],[426,"a tăia","cutting scissors"],[427,"număr","numbers math"],[428,"amenda","fine penalty"],[429,"oraș","city skyline"],[430,"a surprinde","surprise gift"],
-            [431,"a creste","growing plant"],[432,"a umple","filling glass"],[433,"mai mulți","several items"],[434,"a caror","question person"],[435,"sărac","poor homeless"],[436,"anumit","specific mark"],[437,"probably","thinking head"],[438,"în urmă","past clock"],[439,"a cauza","domino effect"],[440,"a intra","entering door"],
-            [441,"gata","ready start"],[442,"albastru","blue color"],[443,"în","inside box"],[444,"înșiși","group people"],[445,"redirecţiona","forward arrow"],[446,"soră","sister girls"],[447,"a cheltui","spending money"],[448,"stat","state map"],[449,"in orice caz","turning road"],[450,"a lupta","fighting martial"],
-            [451,"puternic","strong muscle"],[452,"a săruta","kissing couple"],[453,"pe parcursul","time hourglass"],[454,"pic","small piece"],[455,"a multumi","thanking gesture"],[456,"in afara","outside nature"],[457,"picior","leg human"],[458,"dragă","love heart"],[459,"fericit","happy smile"],[460,"vis","dreaming night"],
-            [461,"Notă","notebook note"],[462,"gresit","wrong red cross"],[463,"a realiza","eureka moment"],[464,"interes","interest reading"],[465,"sânge","blood drop"],[466,"repede","fast running"],[467,"a explica","explaining teacher"],[468,"vânt","wind nature"],[469,"uman","human person"],[470,"a calari","riding horse"],
-            [471,"a acoperi","covering umbrella"],[472,"a se apleca","leaning person"],[473,"a permite","allow green check"],[474,"zece","number ten"],[475,"îndoială","doubt question"],[476,"douăzeci","number twenty"],[477,"domn","gentleman sir"],[478,"frumos","beautiful nature"],[479,"război","war military"],[480,"frumos","pretty flower"],
-            [481,"încet","slow snail"],[482,"posibil","possible key"],[483,"bucluc","trouble storm"],[484,"a vizita","visiting travel"],[485,"şansă","chance dice"],[486,"a împiste","pushing door"],[487,"liber","free bird"],[488,"suflare","breath air"],[489,"bucată","piece puzzle"],[490,"soare","sun sky"],
-            [491,"adevăr","truth balance"],[492,"a ajunge","arriving airport"],[493,"a considera","thinking deep"],[494,"dacă","decision fork"],[495,"să acționezi","theater act"],[496,"în sine","mirror reflect"],[497,"nici","neither cross"],[498,"oricine","anyone person"],[499,"semn","street sign"],[500,"afacere","handshake deal"]
+            [361,"oraș","town"],[362,"a mânca","to eat"],[363,"clar","clear"],[364,"a se căsători","wedding"],[365,"a arunca","to throw"],[366,"țară","countryside"],[367,"prezent","gift"],[368,"interior","interior"],[369,"podea","floor"],[370,"a plăti","money"],
+            [371,"a da din cap","nodding"],[372,"deget","finger"],[373,"a rămâne","stay"],[374,"rupere","tear crying"],[375,"stradă","street"],[376,"doamnă","lady"],[377,"Mai Less","math"],[378,"frică","fear"],[379,"cineva","person"],[380,"Afaceri","office"],
+            [381,"in stare","ability"],[382,"scaun","chair"],[383,"a uita","forgotten"],[384,"a ridica","picking up"],[385,"a se astepta","waiting"],[386,"roșu","red color"],[387,"putere","power"],[388,"pentru a vedea","looking"],[389,"poate","thinking"],[390,"mic de statură","short"],
+            [391,"sol","soil ground"],[392,"adevărat","true checkmark"],[393,"buze","lips"],[394,"a se imbraca","clothes"],[395,"lună","calendar"],[396,"a asculta","listening audio"],[397,"târziu","clock late"],[398,"şcoală","school building"],[399,"fie","choice"],[400,"pe cine","person"],
+            [401,"scăzut","low level"],[402,"printre","crowd"],[403,"soț","husband man"],[404,"a adauga","plus add"],[405,"diferit","different"],[406,"a scapa","drop"],[407,"a bea","drinking glass"],[408,"a invata","studying"],[409,"brusc","surprise"],[410,"hârtie","paper document"],
+            [411,"teren","landscape nature"],[412,"fel","category"],[413,"de multe ori","repeat"],[414,"seară","sunset"],[415,"de mai sus","above arrow"],[416,"sută","number 100"],[417,"a decide","crossroads"],[418,"a observa","eye looking"],[419,"fiică","daughter child"],[420,"birou","office desk"],
+            [421,"rece","cold ice"],[422,"figura","figure person"],[423,"drum","road highway"],[424,"sentiment","emotion"],[425,"a agata","hanging"],[426,"a tăia","scissors cutting"],[427,"număr","numbers math"],[428,"amenda","fine penalty"],[429,"oraș","city skyline"],[430,"a surprinde","surprise gift"],
+            [431,"a creste","growing plant"],[432,"a umple","filling glass"],[433,"mai mulți","group items"],[434,"a caror","question mark"],[435,"sărac","poverty"],[436,"anumit","target mark"],[437,"probabil","thinking head"],[438,"în urmă","clock past"],[439,"a cauza","dominoes"],[440,"a intra","entrance door"],
+            [441,"gata","ready start"],[442,"albastru","blue color"],[443,"în","inside box"],[444,"înșiși","group people"],[445,"redirecţiona","forward arrow"],[446,"soră","sisters"],[447,"a cheltui","spending money"],[448,"stat","map state"],[449,"in orice caz","turning road"],[450,"a lupta","fight boxing"],
+            [451,"puternic","strong muscle"],[452,"a săruta","kissing couple"],[453,"pe parcursul","hourglass time"],[454,"pic","small piece"],[455,"a multumi","thanking gesture"],[456,"in afara","outdoors nature"],[457,"picior","human leg"],[458,"dragă","love heart"],[459,"fericit","happy smile"],[460,"vis","dreaming night"],
+            [461,"Notă","notebook note"],[462,"gresit","red cross error"],[463,"a realiza","lightbulb idea"],[464,"interes","reading book"],[465,"sânge","blood drop"],[466,"repede","runner fast"],[467,"a explica","teacher explaining"],[468,"vânt","wind nature"],[469,"uman","human person"],[470,"a calari","horse riding"],
+            [471,"a acoperi","umbrella covering"],[472,"a se apleca","leaning person"],[473,"a permite","green checkmark"],[474,"zece","number 10"],[475,"îndoială","question mark doubt"],[476,"douăzeci","number 20"],[477,"domn","gentleman sir"],[478,"frumos","beautiful nature"],[479,"război","war military"],[480,"frumos","pretty flower"],
+            [481,"încet","snail slow"],[482,"posibil","key opportunity"],[483,"bucluc","storm trouble"],[484,"a vizita","travel visiting"],[485,"şansă","dice chance"],[486,"a împinge","pushing door"],[487,"liber","flying bird freedom"],[488,"suflare","breathing air"],[489,"bucată","puzzle piece"],[490,"soare","sun sky"],
+            [491,"adevărat","scale justice truth"],[492,"a ajunge","airport arrival"],[493,"a considera","thinking deep"],[494,"dacă","fork road decision"],[495,"să acționezi","theater mask act"],[496,"în sine","mirror reflection"],[497,"nici","red cross neither"],[498,"oricine","anyone person"],[499,"semn","street sign"],[500,"afacere","handshake business"]
         ];
 
         let currentIndex = 0;
-
-        function getImageUrl(keyword) {
-            // Curățăm termenii în engleză de cuvinte ajutătoare ca "to"
-            let cleanKeyword = keyword.replace('to ', '').trim();
-            // Folosim Unsplash Source API bazat pe cuvântul cheie
-            return `https://source.unsplash.com/600x400/?${encodeURIComponent(cleanKeyword)}`;
-        }
 
         function generateSvgFallback(ro, en) {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 240">
@@ -308,7 +308,29 @@
             return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
 
-        function updateCard() {
+        async function fetchWikimediaImage(term, roWord, enWord) {
+            const cleanTerm = term.replace(/^to\s+/, '').trim();
+            const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gteisearch=${encodeURIComponent(cleanTerm)}&postprocrotation=true&gbsnamespace=6&gbsprop=imageinfo&gbslimit=1&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.query && data.query.pages) {
+                    const pages = data.query.pages;
+                    const firstPage = Object.values(pages)[0];
+                    if (firstPage && firstPage.imageinfo && firstPage.imageinfo[0]) {
+                        return firstPage.imageinfo[0].thumburl || firstPage.imageinfo[0].url;
+                    }
+                }
+            } catch (err) {
+                console.error("Wikimedia API error:", err);
+            }
+
+            return generateSvgFallback(roWord, enWord);
+        }
+
+        async function updateCard() {
             const current = rawData[currentIndex];
             
             document.getElementById('current-rank').innerText = current[0];
@@ -316,22 +338,23 @@
             document.getElementById('en-text').innerText = current[2];
 
             const imgElement = document.getElementById('card-img');
-            imgElement.style.opacity = '0.3';
-            
-            // Caută imaginea reprezentativă
-            imgElement.src = getImageUrl(current[2]);
-            
+            const loaderElement = document.getElementById('img-loader');
+
+            imgElement.style.opacity = '0';
+            loaderElement.style.display = 'block';
+
+            const imageUrl = await fetchWikimediaImage(current[2], current[1], current[2]);
+
+            imgElement.src = imageUrl;
             imgElement.onload = () => {
+                loaderElement.style.display = 'none';
                 imgElement.style.opacity = '1';
             };
-        }
-
-        function handleImageError() {
-            // În caz că e o problemă cu rețeaua sau cuvântul nu returnează poze
-            const current = rawData[currentIndex];
-            const imgElement = document.getElementById('card-img');
-            imgElement.src = generateSvgFallback(current[1], current[2]);
-            imgElement.style.opacity = '1';
+            imgElement.onerror = () => {
+                loaderElement.style.display = 'none';
+                imgElement.src = generateSvgFallback(current[1], current[2]);
+                imgElement.style.opacity = '1';
+            };
         }
 
         function nextWord() {
