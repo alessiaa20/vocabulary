@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invata Romana | Learn Romanian Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090a0f;
+            --card-bg: rgba(22, 26, 38, 0.7);
+            --accent-purple: #7928ca;
+            --accent-cyan: #00dfd8;
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(121, 40, 202, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 223, 216, 0.15) 0px, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00dfd8 0%, #7928ca 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .stats-bar {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 420px;
+            height: 520px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 240px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .word-info {
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .romanian-word {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .english-word {
+            font-size: 1.25rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .audio-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .audio-btn:hover {
+            background: var(--accent-purple);
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), #4318ff);
+            color: white;
+            box-shadow: 0 4px 15px rgba(121, 40, 202, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .search-bar {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            outline: none;
+            text-align: center;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Invăță Română</h1>
+        <div class="stats-bar">Cuvântul <span id="current-rank">1</span> din 1849</div>
+    </div>
+
+    <div class="card-container">
+        <div class="image-wrapper" id="img-holder">
+            <!-- Dynamic SVG Visual Generated Here -->
+        </div>
+
+        <div class="word-info">
+            <div class="romanian-word">
+                <span id="ro-text">a fi</span>
+                <button class="audio-btn" onclick="speakWord()" title="Ascultă pronunția">🔊</button>
+            </div>
+            <div class="english-word" id="en-text">to be</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" onclick="prevWord()">← Înapoi</button>
+            <button class="btn btn-primary" onclick="randomWord()">🔀 Random</button>
+            <button class="btn btn-secondary" onclick="nextWord()">Inainte →</button>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="jump-input" placeholder="Sari la numărul (1-1849) + Enter..." onkeypress="handleJump(event)">
+    </div>
+
+    <script>
+        const rawData = [
+            [1,"a fi","to be"],[2,"și","and"],[3,"la","to"],[4,"de","of"],[5,"A","a"],[6,"eu","I"],[7,"în","in"],[8,"a avea","to have"],[9,"aceat","that"],[10,"el","he"],
+            [11,"nu","not"],[12,"a lui","his"],[13,"a ei","her"],[14,"aceasta","it"],[15,"tu","you"],[16,"cu","with"],[17,"pentru","for"],[18,"a face","to do"],[19,"ea","she"],[20,"la fel de","as"],
+            [21,"pe","on"],[22,"a zice","to say"],[23,"la","at"],[24,"din","from"],[25,"dar","but"],[26,"pe mine","me"],[27,"mele","my"],[28,"a merge","to go"],[29,"ei","they"],[30,"toate","all"],
+            [31,"de","by"],[32,"acest","this"],[33,"unu","one"],[34,"afară","out"],[35,"sus","up"],[36,"să știi","to know"],[37,"asa de","so"],[38,"un","an"],[39,"a vedea","to see"],[40,"ar putea","could"],
+            [41,"sau","or"],[42,"lor","them"],[43,"a obține","to get"],[44,"noi","we"],[45,"ca","like"],[46,"a veni","to come"],[47,"om","man"],[48,"ce","what"],[49,"a face","to make"],[50,"Acolo","there"],
+            [51,"despre","about"],[52,"care","which"],[53,"al lor","their"],[54,"în","into"],[55,"a gandi","to think"],[56,"A se uita","to look"],[57,"dacă","if"],[58,"care","who"],[59,"cand","when"],[60,"a lua","to take"],
+            [61,"timp","time"],[62,"Nu","no"],[63,"înapoi","back"],[64,"a putea","to can"],[65,"la voință","to will"],[66,"ta","your"],[67,"Mai Mult","more"],[68,"atunci","then"],[69,"jos","down"],[70,"bun","good"],
+            [71,"peste","over"],[72,"a spune","to tell"],[73,"acum","now"],[74,"mână","hand"],[75,"niste","some"],[76,"a vrea","to want"],[77,"doar","just"],[78,"numai","only"],[79,"decât","than"],[80,"cale","way"],
+            [81,"pentru a da","to give"],[82,"alte","other"],[83,"zi","day"],[84,"ochi","eye"],[85,"inainte de","before"],[86,"a întreba","to ask"],[87,"a găsi","to find"],[88,"Două","two"],[89,"puțin","little"],[90,"lung","long"],
+            [91,"foarte","very"],[92,"să simți","to feel"],[93,"orice","any"],[94,"lucru","thing"],[95,"de asemenea","too"],[96,"aici","here"],[97,"nu","never"],[98,"a pleca","to leave"],[99,"persoană","person"],[100,"vechi","old"],
+            [101,"cap","head"],[102,"a intoarce","to turn"],[103,"din nou","again"],[104,"prin","through"],[105,"chiar","even"],[106,"față","face"],[107,"mult","much"],[108,"de pe","off"],[109,"ne","us"],[110,"primul","first"],
+            [111,"dreapta","right"],[112,"al nostru","our"],[113,"Cum","how"],[114,"Unde","where"],[115,"după","after"],[116,"este","its"],[117,"femeie","woman"],[118,"departe","away"],[119,"viaţă","life"],[120,"a părea","to seem"],
+            [121,"a apela","to call"],[122,"încă","still"],[123,"a auzi","to hear"],[124,"an","year"],[125,"propriu","own"],[126,"a munci","to work"],[127,"ar trebui să","should"],[128,"loc","place"],[129,"cameră","room"],[130,"bine","well"],
+            [131,"a sta","to stand"],[132,"la must","to must"],[133,"se","himself"],[134,"în jurul","around"],[135,"uşă","door"],[136,"pentru a putea","to might"],[137,"ceva","something"],[138,"a incerca","to try"],[139,"a iubi","to love"],[140,"casă","house"],
+            [141,"noapte","night"],[142,"a pune","to put"],[143,"Grozav","great"],[144,"astfel de","such"],[145,"a păstra","to keep"],[146,"a sta","to sit"],[147,"ultimul","last"],[148,"a incepe","to begin"],[149,"deoarece","because"],[150,"acestea","those"],
+            [151,"aceste","these"],[152,"cuvânt","word"],[153,"a folosi","to use"],[154,"a avea nevoie","to need"],[155,"a deschide","to open"],[156,"a tine","to hold"],[157,"o alta","another"],[158,"in timp ce","while"],[159,"cel mai","most"],[160,"a vorbi","to talk"],
+            [161,"a lasa","to let"],[162,"pe","upon"],[163,"departe","far"],[164,"fără","without"],[165,"Acasă","home"],[166,"a zâmbi","to smile"],[167,"mereu","always"],[168,"voce","voice"],[169,"copil","child"],[170,"Tată","father"],
+            [171,"a merge","to walk"],[172,"tineri","young"],[173,"a insemna","to mean"],[174,"nimic","nothing"],[175,"a alerga","to run"],[176,"deşi","though"],[177,"împotriva","against"],[178,"mamă","mother"],[179,"la fel","same"],[180,"Nume","name"],
+            [181,"a vorbi","to speak"],[182,"mulți","many"],[183,"minte","mind"],[184,"puțin","few"],[185,"a aduce","to bring"],[186,"ușoară","light"],[187,"a inchide","to close"],[188,"latură","side"],[189,"vreodată","ever"],[190,"a muta","to move"],
+            [191,"pentru a putea","to may"],[192,"prieten","friend"],[193,"fiecare","every"],[194,"braţ","arm"],[195,"Trei","three"],[196,"o singura data","once"],[197,"destul","enough"],[198,"a deveni","to become"],[199,"fată","girl"],[200,"sub","under"],
+            [201,"nou","new"],[202,"Sfârșit","end"],[203,"a trai","to live"],[204,"de asemenea","also"],[205,"a ajuta","to help"],[206,"între","between"],[207,"lume","world"],[208,"a cădea","to fall"],[209,"a începe","to start"],[210,"fiecare","each"],
+            [211,"a astepta","to wait"],[212,"a se uita","to watch"],[213,"a opri","to stop"],[214,"orice","anything"],[215,"ambii","both"],[216,"picior","foot"],[217,"parte","part"],[218,"mic","small"],[219,"pana cand","until"],[220,"într-adevăr","really"],
+            [221,"a raspunde","to answer"],[222,"a arăta","to show"],[223,"băiat","boy"],[224,"se","herself"],[225,"a minti","to lie"],[226,"sigur","sure"],[227,"curs","course"],[228,"a se intampla","to happen"],[229,"a crede","to believe"],[230,"a se intoarce","to return"],
+            [231,"in spate","behind"],[232,"punct","point"],[233,"Următor →","next"],[234,"inca","yet"],[235,"inimă","heart"],[236,"apă","water"],[237,"aproape","almost"],[238,"a seta","to set"],[239,"corp","body"],[240,"De ce","why"],
+            [241,"a trece","to pass"],[242,"dimineaţă","morning"],[243,"ora","hour"],[244,"sunet","sound"],[245,"a întâlni","to meet"],[246,"Dumnezeu","God"],[247,"alb","white"],[248,"a ține minte","to remember"],[249,"drăguț","kind"],[250,"a spera","to hope"],
+            [251,"a ajunge","to reach"],[252,"a muri","to die"],[253,"greu","hard"],[254,"rău","bad"],[255,"jumătate","half"],[256,"a rade","to laugh"],[257,"familie","family"],[258,"de cand","since"],[259,"înalt","high"],[260,"carte","book"],
+            [261,"materie","matter"],[262,"Etapa","step"],[263,"a schimba","to change"],[264,"întrebare","question"],[265,"peste","across"],[266,"a înțelege","to understand"],[267,"a urma","to follow"],[268,"împreună","together"],[269,"soție","wife"],[270,"a trage","to pull"],
+            [271,"de-a lungul","along"],[272,"masa","table"],[273,"pentru a juca","to play"],[274,"a pierde","to lose"],[275,"mare","big"],[276,"să plângă","to cry"],[277,"negru","black"],[278,"păr","hair"],[279,"a citi","to read"],[280,"față","front"],
+            [281,"a trimite","to send"],[282,"destul de","quite"],[283,"a sparge","to break"],[284,"eu insumi","myself"],[285,"la","shall"],[286,"deja","already"],[287,"minut","minute"],[288,"întuneric","dark"],[289,"curând","soon"],[290,"pat","bed"],
+            [291,"spre","toward"],[292,"întreg","whole"],[293,"mașină","car"],[294,"fereastră","window"],[295,"a scutura","to shake"],[296,"altfel","else"],[297,"odihnă","rest"],[298,"bani","money"],[299,"fapt","fact"],[300,"fiu","son"],
+            [301,"a scrie","to write"],[302,"foc","fire"],[303,"al doilea","second"],[304,"a sta","to stay"],[305,"să mă întreb","to wonder"],[306,"caz","case"],[307,"poveste","story"],[308,"linia","line"],[309,"a creste","to grow"],[310,"aer","air"],
+            [311,"a dori","to wish"],[312,"gândire","thought"],[313,"a creste","to rise"],[314,"cel mai puțin","least"],[315,"deplin","full"],[316,"a prinde","to catch"],[317,"a conduce","to lead"],[318,"mare","large"],[319,"a aparea","to appear"],[320,"Tot","everything"],
+            [321,"a-ti pasa","to care"],[322,"a căra","to carry"],[323,"moarte","death"],[324,"a dormi","to sleep"],[325,"să ucidă","to kill"],[326,"idee","idea"],[327,"a raspunde","to reply"],[328,"a purta","to wear"],[329,"perete","wall"],[330,"a conduce","to drive"],
+            [331,"lângă","near"],[332,"a desena","to draw"],[333,"umăr","shoulder"],[334,"săptămână","week"],[335,"trecut","past"],[336,"mort","dead"],[337,"din timp","early"],[338,"să se holbeze","to stare"],[339,"singur","alone"],[340,"sens","sense"],
+            [341,"gură","mouth"],[342,"mai degrabă","rather"],[343,"a suporta","to bear"],[344,"patru","four"],[345,"a continua","to continue"],[346,"copac","tree"],[347,"frate","brother"],[348,"motiv","reason"],[349,"cal","horse"],[350,"alții","others"],
+            [351,"Ordin","order"],[352,"mult","lot"],[353,"cinci","five"],[354,"a atinge","to touch"],[355,"rundă","round"],[356,"adâncime","deep"],[357,"scrisoare","letter"],[358,"domnișoară","Miss"],[359,"a presupune","to suppose"],[360,"forta","force"],
+            [361,"oraș","town"],[362,"a mânca","to eat"],[363,"clar","clear"],[364,"a se căsători","to marry"],[365,"a arunca","to throw"],[366,"țară","country"],[367,"prezent","present"],[368,"interior","inside"],[369,"podea","floor"],[370,"a plăti","to pay"],
+            [371,"a da din cap","to nod"],[372,"deget","finger"],[373,"a rămâne","to remain"],[374,"rupere","tear"],[375,"stradă","street"],[376,"doamnă","lady"],[377,"Mai puțin","less"],[378,"frică","fear"],[379,"cineva","someone"],[380,"Afaceri","business"],
+            [381,"in stare","able"],[382,"scaun","chair"],[383,"a uita","to forget"],[384,"a ridica","to pick"],[385,"a se astepta","to expect"],[386,"roșu","red"],[387,"putere","power"],[388,"pentru a vedea","to glance"],[389,"poate","perhaps"],[390,"mic de statură","short"],
+            [391,"sol","ground"],[392,"adevărat","true"],[393,"buze","lip"],[394,"a se imbraca","to dress"],[395,"lună","month"],[396,"a asculta","to listen"],[397,"târziu","late"],[398,"şcoală","school"],[399,"fie","either"],[400,"pe cine","whom"],
+            [401,"scăzut","low"],[402,"printre","among"],[403,"soț","husband"],[404,"a adauga","to add"],[405,"diferit","different"],[406,"a scapa","to drop"],[407,"a bea","to drink"],[408,"a invata","to learn"],[409,"brusc","suddenly"],[410,"hârtie","paper"],
+            [411,"teren","land"],[412,"fel","sort"],[413,"de multe ori","often"],[414,"seară","evening"],[415,"de mai sus","above"],[416,"sută","hundred"],[417,"a decide","to decide"],[418,"a observa","to notice"],[419,"fiică","daughter"],[420,"birou","office"],
+            [421,"rece","cold"],[422,"figura","figure"],[423,"drum","road"],[424,"sentiment","feeling"],[425,"a agata","to hang"],[426,"a tăia","to cut"],[427,"număr","number"],[428,"amenda","fine"],[429,"oraș","city"],[430,"a surprinde","to surprise"],
+            [431,"a creste","to raise"],[432,"a umple","to fill"],[433,"mai mulți","several"],[434,"a caror","whose"],[435,"sărac","poor"],[436,"anumit","certain"],[437,"probabil","probably"],[438,"în urmă","ago"],[439,"a cauza","to cause"],[440,"a intra","to enter"],
+            [441,"gata","ready"],[442,"albastru","blue"],[443,"în","within"],[444,"înșiși","themselves"],[445,"redirecţiona","forward"],[446,"soră","sister"],[447,"a cheltui","to spend"],[448,"stat","state"],[449,"in orice caz","however"],[450,"a lupta","to fight"],
+            [451,"puternic","strong"],[452,"a săruta","to kiss"],[453,"pe parcursul","during"],[454,"pic","bit"],[455,"a multumi","to please"],[456,"in afara","outside"],[457,"picior","leg"],[458,"dragă","dear"],[459,"fericit","happy"],[460,"vis","dream"],
+            [461,"Notă","note"],[462,"gresit","wrong"],[463,"a realiza","to realize"],[464,"interes","interest"],[465,"sânge","blood"],[466,"repede","quickly"],[467,"a explica","to explain"],[468,"vânt","wind"],[469,"uman","human"],[470,"a calari","to ride"],
+            [471,"a acoperi","to cover"],[472,"a se apleca","to lean"],[473,"a permite","to allow"],[474,"zece","ten"],[475,"îndoială","doubt"],[476,"douăzeci","twenty"],[477,"domn","sir"],[478,"frumos","beautiful"],[479,"război","war"],[480,"frumos","pretty"],
+            [481,"încet","slowly"],[482,"posibil","possible"],[483,"bucluc","trouble"],[484,"a vizita","to visit"],[485,"şansă","chance"],[486,"a împinge","to push"],[487,"liber","free"],[488,"suflare","breath"],[489,"bucată","piece"],[490,"soare","sun"],
+            [491,"adevăr","truth"],[492,"a ajunge","to arrive"],[493,"a considera","to consider"],[494,"dacă","whether"],[495,"să acționezi","to act"],[496,"în sine","itself"],[497,"nici","nor"],[498,"oricine","anyone"],[499,"semn","sign"],[500,"afacere","deal"]
+        ];
+
+        let currentIndex = 0;
+
+        function generateSvgImage(ro, en, rank) {
+            const colors = [
+                ['#7928ca', '#00dfd8'],
+                ['#ff0080', '#7928ca'],
+                ['#0070f3', '#f50057'],
+                ['#00dfd8', '#0070f3'],
+                ['#f50057', '#ff4800']
+            ];
+            const pair = colors[rank % colors.length];
+            
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 240">
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:${pair[0]};stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:${pair[1]};stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="240" fill="url(#grad)" />
+                <circle cx="200" cy="120" r="80" fill="rgba(0,0,0,0.2)" />
+                <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="800" font-family="sans-serif">${ro}</text>
+                <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#00dfd8" font-size="18" font-weight="600" font-family="sans-serif">(${en})</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function updateCard() {
+            const current = rawData[currentIndex];
+            
+            document.getElementById('current-rank').innerText = current[0];
+            document.getElementById('ro-text').innerText = current[1];
+            document.getElementById('en-text').innerText = current[2];
+
+            const imgHolder = document.getElementById('img-holder');
+            const svgUrl = generateSvgImage(current[1], current[2], current[0]);
+            imgHolder.innerHTML = `<img src="${svgUrl}" alt="${current[1]}">`;
+        }
+
+        function nextWord() {
+            if (currentIndex < rawData.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        }
+
+        function prevWord() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        }
+
+        function randomWord() {
+            currentIndex = Math.floor(Math.random() * rawData.length);
+            updateCard();
+        }
+
+        function handleJump(e) {
+            if (e.key === 'Enter') {
+                const val = parseInt(e.target.value);
+                if (val >= 1 && val <= rawData.length) {
+                    currentIndex = val - 1;
+                    updateCard();
+                    e.target.value = '';
+                }
+            }
+        }
+
+        function speakWord() {
+            const text = rawData[currentIndex][1];
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ro-RO';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        updateCard();
+    </script>
+</body>
+</html>
